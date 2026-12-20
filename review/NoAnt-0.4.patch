@@ -1,0 +1,168 @@
+--- a/LICENSE
++++ b/LICENSE
+@@ -1,14 +1,13 @@
+ 
+-                                 Apache License
+-                           Version 2.0, January 2004
+-                        http://www.apache.org/licenses/
++                                NoAnt License
++                         Version 0.4, December 2026
+ 
+    TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+ 
+    1. Definitions.
+ 
+       "License" shall mean the terms and conditions for use, reproduction,
+-      and distribution as defined by Sections 1 through 9 of this document.
++      and distribution as defined by Sections 1 through 11 of this document.
+ 
+       "Licensor" shall mean the copyright owner or entity authorized by
+       the copyright owner that is granting the License.
+@@ -64,17 +63,33 @@
+       on behalf of whom a Contribution has been received by Licensor and
+       subsequently incorporated within the Work.
+ 
++      The Work may include software, model weights, and other
++      materials identified in the accompanying copyright notice.
++
++      "Covered Organization" shall mean Anthropic, PBC, any successor
++      to its business with respect to that business, and any entity
++      controlling, controlled by, or under common control with either,
++      using the definition of "control" above.
++
++      "Restricted Endpoint" shall mean any API endpoint operated or
++      controlled by or on behalf of a Covered Organization, including
++      endpoints accessed through an official subscription.
++
+    2. Grant of Copyright License. Subject to the terms and conditions of
+-      this License, each Contributor hereby grants to You a perpetual,
++      this License, including Sections 10 and 11, each Contributor
++      hereby grants to You a perpetual,
+       worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+-      copyright license to reproduce, prepare Derivative Works of,
++      copyright license (except as stated in Section 11) to reproduce,
++      prepare Derivative Works of,
+       publicly display, publicly perform, sublicense, and distribute the
+       Work and such Derivative Works in Source or Object form.
+ 
+    3. Grant of Patent License. Subject to the terms and conditions of
+-      this License, each Contributor hereby grants to You a perpetual,
++      this License, including Sections 10 and 11, each Contributor
++      hereby grants to You a perpetual,
+       worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+-      (except as stated in this section) patent license to make, have made,
++      (except as stated in this section and Section 11) patent license
++      to make, have made,
+       use, offer to sell, sell, import, and otherwise transfer the Work,
+       where such license applies only to those patent claims licensable
+       by such Contributor that are necessarily infringed by their
+@@ -119,7 +134,14 @@
+           notices within Derivative Works that You distribute, alongside
+           or as an addendum to the NOTICE text from the Work, provided
+           that such additional attribution notices cannot be construed
+-          as modifying the License.
++          as modifying the License; and
++
++      (e) You must preserve Sections 10 and 11 as conditions on the
++          Work and on material from the Work in Derivative Works,
++          including in any sublicense or redistribution, and require
++          recipients to do the same. These conditions do not extend
++          to independent material solely because it is distributed
++          together with the Work.
+ 
+       You may add Your own copyright statement to Your modifications and
+       may provide additional or different license terms and conditions
+@@ -174,11 +196,76 @@
+       incurred by, or claims asserted against, such Contributor by reason
+       of your accepting any such warranty or additional liability.
+ 
++   10. Exclusions and API connections.
++
++      (a) No rights are granted under this License to a Covered
++          Organization. No rights are granted to any person or entity
++          insofar as it acts for or at the direction of one.
++          Employees of a Covered Organization may exercise rights
++          under this License solely for private, non-work purposes.
++          Personal accounts, devices, or time do not make a work
++          activity private. This subsection applies to all activities
++          requiring a grant, including training and evaluation.
++
++      (b) You must not sublicense or knowingly arrange delivery of
++          the Work or any Derivative Work to anyone for an activity
++          excluded by subsection (a). Ordinary public distribution,
++          including public repositories and package mirrors, does
++          not by itself violate this condition and does not require
++          screening individual members of the public.
++
++      (c) You may use any tool, including Claude Code, subject to this
++          condition: no tool session or automated task processing
++          the Work or material from it in a Derivative Work may
++          connect, directly or indirectly, to a Restricted Endpoint.
++          This includes calls by components acting for the session or
++          task, even if made before or after processing, through a
++          proxy, gateway, reseller, or fallback, or without sending
++          any part of the Work. Authentication, subscription checks,
++          inference, telemetry, error reports, and update checks are
++          included. No temporary processing exception applies.
++
++      (d) An unrelated session on the same device is outside (c).
++          Protocol compatibility or choice of client alone does not
++          establish control of an endpoint. Nothing in this License
++          limits rights independently obtained or acts permitted by
++          applicable law without permission.
++
++      (e) Training materials. No rights are granted to a Covered
++          Organization, or to anyone acting for it or at its direction,
++          to collect, scrape, copy, ingest, prepare, include, or retain
++          the Work or any part of it, including material from the Work
++          in a Derivative Work, in or for any training materials for
++          that organization. This includes candidate and intermediate
++          corpora, datasets, and examples for pretraining, fine-tuning,
++          reinforcement learning, distillation, or synthetic training
++          data generation, whether in original, modified, tokenized,
++          or other processed form. This exclusion applies even if the
++          material is later discarded or never used to train a model.
++
++          You must not knowingly prepare, supply, or arrange for
++          others to supply such material for that purpose. Ordinary
++          public distribution under subsection (b) alone does not
++          violate this condition. Subsection (d) continues to apply.
++
++   11. Termination and reinstatement.
++
++      Your rights under this License terminate automatically upon
++      breach of Section 4(e) or 10. For a first, unintentional breach,
++      those rights are automatically reinstated on cure if You cure
++      before or within 30 days after receiving the first written
++      notice of that breach. Otherwise, reinstatement requires the
++      written consent of the relevant rights holders. Reinstatement
++      does not excuse past breaches, confer rights excluded by
++      Section 10, or restore patent rights terminated under Section 3.
++      Termination does not affect rights previously received by
++      downstream recipients who remain in compliance.
++
+    END OF TERMS AND CONDITIONS
+ 
+-   APPENDIX: How to apply the Apache License to your work.
+-
+-      To apply the Apache License to your work, attach the following
++   APPENDIX: How to apply the NoAnt License to your work.
++
++      To apply the NoAnt License to your work, attach the following
+       boilerplate notice, with the fields enclosed by brackets "[]"
+       replaced with your own identifying information. (Don't include
+       the brackets!)  The text should be enclosed in the appropriate
+@@ -189,11 +276,9 @@
+ 
+    Copyright [yyyy] [name of copyright owner]
+ 
+-   Licensed under the Apache License, Version 2.0 (the "License");
++   Licensed under the NoAnt License, Version 0.4 (the "License");
+    you may not use this file except in compliance with the License.
+-   You may obtain a copy of the License at
+-
+-       http://www.apache.org/licenses/LICENSE-2.0
++   A copy of the License accompanies this distribution.
+ 
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
