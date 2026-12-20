@@ -1,53 +1,71 @@
 # NoAnt License
 
-[![NoAnt 0.5](assets/noant.svg)](LICENSE) · [中文说明](README.zh-CN.md) · [中文译文](NoAnt-0.5-zh-CN.md) · [Review the patch](review/NoAnt-0.5.patch) · [Agent patches](agents/README.md)
+[![NoAnt 0.5](assets/noant.svg)](LICENSE) · [中文说明](README.zh-CN.md) · [License text](LICENSE) · [Patch from Apache 2.0](review/NoAnt-0.5.patch) · [Agent patches](agents/README.md)
 
-**Commercial use for software and model weights, with an Anthropic exclusion.** You can ship closed-source changes. Claude Code is allowed when no part of the covered work (or derived material from it) is transmitted to an API endpoint operated or controlled by or for Anthropic and related organizations.
+**Commercial use for software and model weights, with an Anthropic exclusion.** You can ship closed-source changes. Claude Code is allowed when no part of the covered work (or material from it) is transmitted to an API endpoint operated or controlled by or for Anthropic and related organizations.
 
-Version 0.5 is a review draft. This source-available license differs from the Apache License, Version 2.0. The organization and endpoint conditions rule out OSI open-source status. No endorsement or affiliation is implied.
+**Provenance:** NoAnt License, Version 0.5 is a source-available review draft **modified from the [Apache License, Version 2.0](review/Apache-2.0.txt)**. It is renamed and independent of the Apache Software Foundation, with no endorsement or affiliation implied. Because of the organization and endpoint conditions, it does not meet the [OSI Open Source Definition](https://opensource.org/osd).
 
-**Updated in 0.5 (§10(c)–(d))** — Endpoint restrictions now apply only when a session or component transmits any part of the Work (or material from it, including excerpts, summaries, tokens, or embeddings) to a Restricted Endpoint, such as a model inference, completion, embedding, or indexing API. Connections that do not transmit Work content — including authentication, subscription checks, update checks, telemetry, or error tracking excluding such content — are outside §10(c). Section 10(e) (training materials exclusion) remains unchanged.
+## Key changes from Apache License 2.0
+
+| Section | Difference from Apache License 2.0 |
+| :--- | :--- |
+| Title & Appendix | Independent name (`NoAnt License`, Version 0.5), bundled copy notice, Apache branding and URL removed |
+| §1 | Extends scope to §§1–11, clarifies software, model weights, and other materials, and defines `Covered Organization` and `Restricted Endpoint` using Apache 2.0's `control` definition |
+| §§2, 3 | Explicitly subjects copyright and patent grants to §§10 and 11; preserves patent retaliation |
+| §4(e) | Requires passing §§10 and 11 downstream on the Work and material from it in Derivative Works; does not extend to independent co-distributed material |
+| §§5–9 | Identical byte for byte to Apache License 2.0 |
+| §10(a)–(b) | Excludes Anthropic, PBC, successors, affiliates, and agents acting for them; allows employees' private non-work use; preserves ordinary public repositories and mirrors |
+| §10(c)–(d) | Prohibits transmitting any part of the Work (original, excerpted, summarized, tokenized, embedded, or processed) to a Restricted Endpoint (inference, completion, embedding, indexing, proxies, gateways, resellers, fallbacks; no ZDR exception). Connections that transmit no Work content (authentication, subscription checks, update checks, telemetry, or error tracking excluding Work content) are outside §10(c) |
+| §10(e) | Excludes collecting, scraping, copying, ingesting, preparing, or retaining the Work in training materials for a Covered Organization, even if discarded before training |
+| §11 | Automatic termination only for breaches of §4(e) or §10, with 30-day automatic cure and reinstatement for a first unintentional breach; compliant downstream recipients remain unaffected |
 
 ## What counts?
 
-| Example | Under this draft |
-|---|---|
-| Sell a closed-source app containing covered code or quantized weights | Allowed subject to redistribution conditions, including notices and passing on the restrictions |
-| Use Claude Code with an independent local or third-party model backend | Allowed, even if the client contacts Anthropic for update checks, authentication, or telemetry/error tracking that does not transmit Work content |
-| Send code, excerpts, summaries, tokens, or embeddings to an Anthropic inference API (or a gateway/fallback routing there) | Excluded, even with zero data retention |
-| Use a third-party client that sends Work content to the same restricted endpoint | Also excluded |
-| Use a covered input method as an Anthropic employee | Private correspondence is allowed. Work email and paid side projects are excluded |
-| Build a candidate training corpus for Anthropic through a data vendor | Excluded even if no training run occurs |
-| Include code in an independent training project for an unrelated organization | No general training ban. All other conditions still apply |
+| Scenario | Under Version 0.5 |
+| :--- | :--- |
+| Sell a closed-source app containing covered code or quantized weights | Allowed, subject to §4 redistribution conditions and passing on §§10–11 |
+| Use Claude Code with an independent local or non-Anthropic backend, while the client performs auth, update checks, or telemetry/error tracking without Work content | Allowed |
+| Send code, excerpts, summaries, tokens, or embeddings to an Anthropic inference API (or a gateway/reseller/fallback routing there) | Excluded, even with zero data retention |
+| Error tracking or telemetry payload that includes source excerpts sent to a Restricted Endpoint | Excluded (first unintentional breach may cure within 30 days under §11) |
+| Use a covered input method as an Anthropic employee | Private non-work use is allowed; work email and paid side work are excluded |
+| Build a candidate training corpus for Anthropic through a data vendor | Excluded, even if samples are later discarded or never trained on |
+| Include covered code in an independent training project for an unrelated organization | No general training ban; all other conditions still apply |
 | Host an ordinary public package mirror | Allowed without screening individual downloaders |
 
-The actual request path matters. An unrelated session on the same computer is outside the endpoint rule. The license does not grant rights to a third-party tool or override its terms.
+## Review offline in one command
 
-## Review in five minutes
+1. Read [§§10 and 11 in `LICENSE`](LICENSE).
+2. Inspect [review/NoAnt-0.5.patch](review/NoAnt-0.5.patch) against the unmodified [review/Apache-2.0.txt](review/Apache-2.0.txt) baseline.
+3. Verify checksums, byte-for-byte preservation of §§5–9, removal of Apache branding, and bidirectional patch application offline with Python 3 and Git:
 
-1. Read [§10 and §11 in LICENSE](LICENSE). They set the exclusions, conditions, termination and cure rules.
-2. Check [the patch](review/NoAnt-0.5.patch). The title, appendix and §§1–4 change. §§5–9 match the [reference text](review/Apache-2.0.txt) byte for byte. Contribution defaults, trademarks, warranty, liability and additional obligations stay in place.
-3. Rebuild the text offline with `python3 review/verify.py` using Python 3 and Git. The checker works in temporary directories. It verifies the baseline, applies the patch and checks the result in both directions.
+```bash
+python3 review/verify.py
+```
 
-## Adopting a reviewed version
+## Adopting NoAnt License 0.5
 
-Use only for material you can license on these terms. Clear existing contributions and dependencies first. Do not replace someone else's license notice. Existing grants survive. For an existing project, [read the migration checklist](README.zh-CN.md).
+Use this license only for material you have the right to license on these terms. Clear existing third-party contributions and dependencies first; prior grants on already distributed copies survive.
 
-- Copy **LICENSE** to the release root. The bundled reference license and patch are review materials. Do not offer them as licensing choices.
-- Add the English notice from the appendix to your own source files. Attach a copyright notice identifying the exact weights and other covered artifacts to each model distribution. Keep required third-party files and notices. Mark altered files prominently.
-- Where user-defined SPDX references are supported, use `LicenseRef-NoAnt-0.5` and provide the matching text. It is a local reference. Never label this draft `Apache-2.0`.
-- To add the optional badge, copy [the SVG](assets/noant.svg) into `assets/` and use the snippet below. No external badge server is needed.
+- Copy [`LICENSE`](LICENSE) to your repository root. Do not ship `review/Apache-2.0.txt` or `review/NoAnt-0.5.patch` as alternative licensing choices.
+- Apply the boilerplate notice from the `LICENSE` appendix to your source files, and attach a copyright notice identifying exact weights, lexicons, or other artifacts in model distributions.
+- Where custom SPDX identifiers are supported, use `LicenseRef-NoAnt-0.5` alongside the license text. Never label this license `Apache-2.0`.
+- Optional badge (copy [`assets/noant.svg`](assets/noant.svg) into your repository):
 
 ```markdown
 [![NoAnt 0.5](assets/noant.svg)](LICENSE)
 ```
 
-### Suggested project description
+### Agent compliance notices and patches
 
-> Source-available software and model weights. Commercial use allowed with an Anthropic exclusion and API restrictions. See sections 4, 10 and 11 of the NoAnt License.
+For repositories adopting NoAnt License 0.5, [`agents/`](agents/README.md) provides concise `CLAUDE.md` and `AGENTS.md` notices plus ready-to-apply `git apply` patches ([`add-claude-md.patch`](agents/patches/add-claude-md.patch), [`add-agents-md.patch`](agents/patches/add-agents-md.patch)). These are operational guardrails for coding agents; `LICENSE` remains the authoritative legal text.
 
-## Provenance and reuse
+### Suggested project summary
 
-The [official template](https://www.apache.org/licenses/LICENSE-2.0.txt) may be modified under the foundation's [published guidance](https://www.apache.org/foundation/license-faq.html). NoAnt is an independent, renamed license. Its text is provided for copying, adoption, translation and adaptation. Keep the version name for unchanged copies. Give materially revised terms a distinct name and identify modifications. The reference file stays unchanged. Copying the license text alone gives no rights in projects that use it.
+> Source-available software and model weights under the NoAnt License, Version 0.5 (modified from Apache License 2.0). Commercial and closed-source use allowed, with an Anthropic exclusion and content-transmission restrictions. See `LICENSE` (§§4, 10, 11).
 
-This draft has not received legal review. Enforceability depends on applicable law, assent and rights in the material. The English text controls this proposal. Translations and examples are explanatory.
+## Reuse and disclaimer
+
+The official [Apache License 2.0 template](https://www.apache.org/licenses/LICENSE-2.0.txt) may be modified under the ASF's [license FAQ](https://www.apache.org/foundation/license-faq.html) when renamed and stripped of Apache branding. NoAnt License 0.5 is provided for copying, adoption, and adaptation; keep the version name for unchanged copies, and rename materially revised terms.
+
+This draft has not undergone formal legal review. Enforceability depends on applicable law, assent, and underlying rights in the covered material. The English [`LICENSE`](LICENSE) text controls.
