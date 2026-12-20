@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 review = root / "review"
 base = (review / "Apache-2.0.txt").read_bytes()
 target = (root / "LICENSE").read_bytes()
-patch = review / "NoAnt-0.4.patch"
+patch = review / "NoAnt-0.5.patch"
 
 def check(ok, reason):
     if not ok:

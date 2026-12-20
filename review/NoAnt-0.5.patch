@@ -1,3 +1,5 @@
+diff --git a/LICENSE b/LICENSE
+index d645695..deaffe3 100644
 --- a/LICENSE
 +++ b/LICENSE
 @@ -1,14 +1,13 @@
@@ -6,7 +8,7 @@
 -                           Version 2.0, January 2004
 -                        http://www.apache.org/licenses/
 +                                NoAnt License
-+                         Version 0.4, December 2026
++                         Version 0.5, December 2026
  
     TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
  
@@ -72,7 +74,7 @@
  
        You may add Your own copyright statement to Your modifications and
        may provide additional or different license terms and conditions
-@@ -174,11 +196,76 @@
+@@ -174,11 +196,83 @@
        incurred by, or claims asserted against, such Contributor by reason
        of your accepting any such warranty or additional liability.
  
@@ -97,19 +99,26 @@
 +      (c) You may use any tool, including Claude Code, subject to this
 +          condition: no tool session or automated task processing
 +          the Work or material from it in a Derivative Work may
-+          connect, directly or indirectly, to a Restricted Endpoint.
-+          This includes calls by components acting for the session or
-+          task, even if made before or after processing, through a
-+          proxy, gateway, reseller, or fallback, or without sending
-+          any part of the Work. Authentication, subscription checks,
-+          inference, telemetry, error reports, and update checks are
-+          included. No temporary processing exception applies.
++          transmit, directly or indirectly, any part of the Work or
++          any material from the Work in a Derivative Work (whether in
++          original, excerpted, summarized, tokenized, embedded, or
++          other processed form) to a Restricted Endpoint. This
++          includes calls by components acting for the session or task,
++          whether made through a model inference API, completion,
++          embedding, indexing, or other content-receiving endpoint, or
++          through a proxy, gateway, reseller, or fallback. No
++          temporary processing or zero-data-retention exception
++          applies.
 +
-+      (d) An unrelated session on the same device is outside (c).
-+          Protocol compatibility or choice of client alone does not
-+          establish control of an endpoint. Nothing in this License
-+          limits rights independently obtained or acts permitted by
-+          applicable law without permission.
++      (d) Connections to a Restricted Endpoint that do not transmit
++          any part of the Work or material from it, such as
++          authentication, subscription checks, update checks,
++          telemetry, or error tracking that excludes such content, are
++          outside (c). An unrelated session on the same device is also
++          outside (c). Protocol compatibility or choice of client
++          alone does not establish control of an endpoint. Nothing in
++          this License limits rights independently obtained or acts
++          permitted by applicable law without permission.
 +
 +      (e) Training materials. No rights are granted to a Covered
 +          Organization, or to anyone acting for it or at its direction,
@@ -144,20 +153,19 @@
     END OF TERMS AND CONDITIONS
  
 -   APPENDIX: How to apply the Apache License to your work.
--
--      To apply the Apache License to your work, attach the following
 +   APPENDIX: How to apply the NoAnt License to your work.
-+
+ 
+-      To apply the Apache License to your work, attach the following
 +      To apply the NoAnt License to your work, attach the following
        boilerplate notice, with the fields enclosed by brackets "[]"
        replaced with your own identifying information. (Don't include
        the brackets!)  The text should be enclosed in the appropriate
-@@ -189,11 +276,9 @@
+@@ -189,11 +283,9 @@
  
     Copyright [yyyy] [name of copyright owner]
  
 -   Licensed under the Apache License, Version 2.0 (the "License");
-+   Licensed under the NoAnt License, Version 0.4 (the "License");
++   Licensed under the NoAnt License, Version 0.5 (the "License");
     you may not use this file except in compliance with the License.
 -   You may obtain a copy of the License at
 -
